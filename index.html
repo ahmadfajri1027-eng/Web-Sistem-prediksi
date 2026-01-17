@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KardioProfil</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background: radial-gradient(circle at top left, #1e293b, #0f172a); }
+        .glass-card { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .input-field { background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(71, 85, 105, 0.5); color: white; transition: all 0.3s ease; }
+        .input-field:focus { border-color: #6366f1; box-shadow: 0 0 15px rgba(99, 102, 241, 0.2); outline: none; }
+        .animate-fade-in { animation: fadeIn 0.8s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div class="glass-card max-w-4xl w-full rounded-[2rem] shadow-2xl overflow-hidden animate-fade-in text-white">
+        <div class="grid grid-cols-1 lg:grid-cols-5">
+            
+            <div class="lg:col-span-2 bg-indigo-600/10 p-10 border-r border-white/5 text-slate-300">
+                <div class="flex items-center gap-2 mb-8 text-indigo-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                    <span class="font-bold text-xl tracking-tight text-white">Sistem Analisis Kardiovaskular</span>
+                </div>
+                <h2 class="text-3xl font-bold text-white mb-4">Screening Risiko Penyakit Jantung Koroner</h2>
+                <p class="mb-6 leading-relaxed">Evaluasi parameter klinis berdasarkan basis data diagnostik untuk mendeteksi indikasi gangguan fungsi jantung sejak dini.</p>
+                <div class="space-y-3 text-sm">
+                    <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-green-400"></span> Analisis Variabel Medis Terintegrasi</div>
+                    <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-blue-400"></span> Akurasi Berbasis Data Klinis</div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-3 p-10">
+                <form id="heartForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-[10px] font-bold text-slate-400 uppercase mb-1 block">Umur</label>
+                            <input type="number" id="age" class="input-field w-full rounded-xl px-4 py-3" placeholder="45" required>
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold text-slate-400 uppercase mb-1 block">Jenis Kelamin</label>
+                            <select id="sex" class="input-field w-full rounded-xl px-4 py-3 appearance-none">
+                                <option value="1">Laki-laki</option>
+                                <option value="0">Perempuan</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold text-slate-400 uppercase mb-1 block">BP (Tekanan Darah)</label>
+                            <input type="number" id="bp" class="input-field w-full rounded-xl px-4 py-3" placeholder="130" required>
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold text-slate-400 uppercase mb-1 block">Kolesterol</label>
+                            <input type="number" id="chol" class="input-field w-full rounded-xl px-4 py-3" placeholder="240" required>
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold text-slate-400 uppercase mb-1 block">Detak Jantung Max</label>
+                            <input type="number" id="hr" class="input-field w-full rounded-xl px-4 py-3" placeholder="150" required>
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold text-slate-400 uppercase mb-1 block">Tipe Nyeri Dada (1-4)</label>
+                            <input type="number" id="cp" value="4" class="input-field w-full rounded-xl px-4 py-3">
+                        </div>
+                    </div>
+
+                    <input type="hidden" id="fbs" value="0">
+                    <input type="hidden" id="ekg" value="0">
+                    <input type="hidden" id="angina" value="0">
+                    <input type="hidden" id="st_dep" value="1.0">
+                    <input type="hidden" id="slope" value="2">
+                    <input type="hidden" id="vessels" value="0">
+                    <input type="hidden" id="thal" value="3">
+
+                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 py-4 rounded-xl font-bold shadow-xl transition-all">Mulai Analisis</button>
+                </form>
+
+                <div id="resultCard" class="hidden mt-8 p-6 rounded-2xl bg-slate-900/50 border border-white/10 animate-fade-in">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-xs text-slate-400 font-bold uppercase">Prediksi:</span>
+                        <span id="predictionText" class="px-3 py-1 rounded-md text-xs font-black"></span>
+                    </div>
+                    <div class="flex justify-between text-sm mb-2">
+                        <span>Tingkat Risiko Penyakit Jantung</span>
+                        <span id="scoreText" class="font-bold">0%</span>
+                    </div>
+                    <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div id="scoreBar" class="bg-indigo-500 h-full transition-all duration-1000" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('heartForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.innerText = "Menganalisis...";
+            btn.disabled = true;
+
+            const payload = {
+                age: parseFloat(document.getElementById('age').value),
+                sex: parseFloat(document.getElementById('sex').value),
+                cp_type: parseFloat(document.getElementById('cp').value),
+                bp: parseFloat(document.getElementById('bp').value),
+                cholesterol: parseFloat(document.getElementById('chol').value),
+                fbs: parseFloat(document.getElementById('fbs').value),
+                ekg: parseFloat(document.getElementById('ekg').value),
+                max_hr: parseFloat(document.getElementById('hr').value),
+                exercise_angina: parseFloat(document.getElementById('angina').value),
+                st_depression: parseFloat(document.getElementById('st_dep').value),
+                slope_st: parseFloat(document.getElementById('slope').value),
+                vessels_fluro: parseFloat(document.getElementById('vessels').value),
+                thallium: parseFloat(document.getElementById('thal').value)
+            };
+
+            try {
+                const response = await fetch('http://localhost:8000/predict', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(payload)
+                });
+                const data = await response.json();
+                
+                document.getElementById('resultCard').classList.remove('hidden');
+                const pred = document.getElementById('predictionText');
+                pred.innerText = data.prediction;
+                
+                if(data.prediction === "Presence") {
+                    pred.className = "px-3 py-1 rounded-md text-xs font-black bg-red-500/20 text-red-400 border border-red-500/50";
+                } else {
+                    pred.className = "px-3 py-1 rounded-md text-xs font-black bg-green-500/20 text-green-400 border border-green-500/50";
+                }
+
+                const score = data.probability || 0;
+                document.getElementById('scoreText').innerText = score + "%";
+                document.getElementById('scoreBar').style.width = score + "%";
+
+            } catch (err) {
+                alert("Server belum aktif! Jalankan 'uvicorn main:app --reload'");
+            } finally {
+                btn.innerText = "Mulai Analisis";
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
