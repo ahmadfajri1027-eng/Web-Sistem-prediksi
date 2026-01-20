@@ -79,6 +79,6 @@ uvicorn main:app --reload
 
 5. Buka Aplikasi
 Buka browser (Chrome / Edge) dan akses:
-http://127.0.0.1:8000
+file:///D:/linear-regression-web-app-main/index.html
 Kemudian buka file index.html untuk menggunakan tampilan aplikasi.
 
